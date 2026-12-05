@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harfiyen · Kelime düellosuna davet</title>
+<meta name="description" content="Arkadaşın seni Harfiyen'de kelime düellosuna çağırıyor. Aynı 7 soruyu oyna, skorunu geç.">
+<meta property="og:title" content="Harfiyen · Kelime düellosuna davet ⚔️">
+<meta property="og:description" content="Aynı 7 soruyu oyna, arkadaşının skorunu geçebilecek misin?">
+<meta name="apple-itunes-app" content="app-id=6842437820">
+<style>
+:root{--bg:#0B1626;--card:#152238;--text:#F7F1E6;--sub:#B0B8C4;--coral:#F26A3D;--paper:#F6EAD3;--ink:#141A22;--line:#24324A}
+@media (prefers-color-scheme: light){:root{--bg:#F3EEE6;--card:#FFFFFF;--text:#141A22;--sub:#4A525E;--line:#E4DACB}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:36px 20px 50px;text-align:center}
+.logo{display:flex;gap:5px;justify-content:center;margin-bottom:22px}.logo span{width:30px;height:33px;border-radius:7px;background:var(--paper);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #DCC08F}
+.logo span:first-child{background:var(--coral);color:#fff;box-shadow:0 3px 0 #C84E25}
+h1{font-size:28px;line-height:1.2;margin:6px 0}.sub{color:var(--sub)}
+.btn{display:block;width:100%;padding:16px;border-radius:16px;font-weight:800;font-size:18px;text-decoration:none;margin:12px 0;border:0;cursor:pointer}
+.primary{background:var(--coral);color:#fff;box-shadow:0 4px 0 #C84E25}.second{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0;text-align:left}
+code{display:block;word-break:break-all;font-size:13px;color:var(--sub);margin-top:6px}
+ol{padding-left:20px;margin:8px 0 0}footer{margin-top:30px;color:var(--sub);font-size:13px}
+</style></head>
+<body><main>
+<div class="logo"><span>H</span><span>A</span><span>R</span><span>F</span><span>İ</span><span>Y</span><span>E</span><span>N</span></div>
+<h1 id="title">Kelime düellosuna davet ⚔️</h1>
+<p class="sub" id="lead">Arkadaşın seni Harfiyen'de düelloya çağırıyor. Aynı 7 soruyu oyna, skorunu geçebilecek misin?</p>
+<a class="btn primary" id="open" href="#">Harfiyen'de aç</a>
+<a class="btn second" href="https://apps.apple.com/app/id6842437820">App Store'dan indir</a>
+<div class="card" id="codebox">
+<b>Uygulama açılmadıysa</b>
+<ol><li>Harfiyen'i indir ve aç.</li><li>Gerçek rakip › <b>Kod gir</b>'e dokun.</li><li>Kodu yapıştır.</li></ol>
+<button class="btn second" id="copy" style="margin-top:12px">Kodu kopyala</button>
+<code id="code"></code>
+</div>
+<footer>© 2026 Diseon Studio · <a href="index.html" style="color:var(--coral)">Harfiyen</a></footer>
+</main>
+<script>
+(function(){
+  var raw = decodeURIComponent((location.hash || '').slice(1) || new URLSearchParams(location.search).get('c') || '');
+  var m = raw.match(/H1\.[0-9a-z]+\.[A-Za-z0-9_-]{7}\.[0-9a-z]+\.[A-Za-z0-9_-]+\.[0-9a-z]{4,}/);
+  var code = m ? m[0] : '';
+  var open = document.getElementById('open');
+  if (!code) {
+    document.getElementById('title').textContent = 'Harfiyen';
+    document.getElementById('lead').textContent = 'Türkçe kelime düellosu. Harfleri diz, anlamı bul, rakibini geç.';
+    document.getElementById('codebox').style.display = 'none';
+    open.href = 'harfiyen://';
+    return;
+  }
+  // Ad, kodun 5. parçasında (base64url) — sadece başlıkta gösterilir
+  try {
+    var b = code.split('.')[4].replace(/-/g, '+').replace(/_/g, '/');
+    while (b.length % 4) b += '=';
+    var name = decodeURIComponent(escape(atob(b))).slice(0, 16).replace(/[<>&"]/g, '');
+    if (name) document.getElementById('title').textContent = name + ' seni düelloya çağırıyor ⚔️';
+  } catch (e) {}
+  var app = 'harfiyen://meydan/' + code;
+  open.href = app;
+  document.getElementById('code').textContent = code;
+  document.getElementById('copy').onclick = function(){
+    var done = function(){ document.getElementById('copy').textContent = 'Kopyalandı ✓'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, done); else done();
+  };
+  // Uygulama yüklüyse doğrudan açmayı dene
+  setTimeout(function(){ location.href = app; }, 250);
+})();
+</script>
+</body></html>
