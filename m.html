@@ -53,6 +53,11 @@ ol{padding-left:20px;margin:8px 0 0}footer{margin-top:30px;color:var(--sub);font
     var name = decodeURIComponent(escape(atob(b))).slice(0, 16).replace(/[<>&"]/g, '');
     if (name) document.getElementById('title').textContent = name + ' seni düelloya çağırıyor ⚔️';
   } catch (e) {}
+  // 1.5: arkadaşla yarış kodu ('wz' ile başlar)
+  if (/^wz/.test(code.split('.')[3])) {
+    document.getElementById('lead').textContent = "Arkadaşın seni Harfiyen'de yarışa çağırıyor. Aynı tahtada onun hızıyla yarış. Harfiyen 1.5 ya da üstü gerekir.";
+    document.getElementById('title').textContent = document.getElementById('title').textContent.replace('düelloya', 'yarışa');
+  }
   var app = 'harfiyen://meydan/' + code;
   open.href = app;
   document.getElementById('code').textContent = code;
